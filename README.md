@@ -1,50 +1,70 @@
-# My Dream Ecosystem
+# Bud Reader
 
-A personal project to make it easier to convert, read and listen to documents across devices.
+A privacy-conscious Android document reader with on-device narration and audiobook preparation.
 
-## How it started
+Built to make reading and listening feel like one experience, while keeping documents and generated audio under the reader’s control. **Active prototype · live demonstration available · public APK distribution pending compliance.**
 
-I've loved reading fanfiction for years, but I found myself having less time to read. Text-to-speech helped, although I wanted more natural-sounding narration. When I tried running voice models on my phone, I discovered a different problem: waiting for the audio to generate.
+[Actual app screenshots](screenshots/) · [Validation and limitations](evidence/VALIDATION.md) · [Ecosystem story](PROJECT_STORY.md)
 
-Instead of generating narration while listening, why not prepare the audiobook beforehand? And instead of paying for expensive cloud computing, why not use the laptop I already own?
+## Read, listen, prepare
 
-That idea gradually became an ecosystem.
+- **Read locally:** EPUB, PDF and plain-text import, chapter navigation, bookmarks and reading progress. PDF text quality depends on the document; scanned/image-only pages are not guaranteed to provide readable text. Complex layouts and DRM-protected books are outside this demonstration.
+- **Choose a reading atmosphere:** Rubric and Hearth visual editions, with light/dark appearance and reading controls in the existing WebView interface.
+- **Listen now:** Android system TTS remains the baseline speech path; local neural audiobook preparation is a separate capability.
+- **Download a voice deliberately:** the private prototype downloads the Bella English pack, checks its exact inventory and integrity, and installs it in app-controlled storage before use.
+- **Prepare a chapter:** frozen spoken-text snapshots, durable passage audio and recoverable job state keep expensive synthesis separate from live playback. Prepared listening and chapter WAV export are implemented; their final UI acceptance is listed below.
 
-[Read the full story →](PROJECT_STORY.md)
+## Actual application
 
-## Explore the ecosystem
+These are genuine Pixel 6 captures of the private application, using **The Garden Lantern**, an original synthetic demonstration book. They are not design mockups. Captured before the subsequent preparation-start correction; these reading and voice surfaces were unchanged by that correction. No personal books or private network details are shown.
 
-| Project | What I'm building | Showcase |
-| --- | --- | --- |
-| **Bud Reader** | A mobile reader for books and audiobooks, with offline listening and user-owned audio as priorities. | Mobile application — showcase pending |
-| **Bud Reader Desktop** | A desktop reading application that uses local computing for audiobook preparation. The Windows reader is still being qualified; desktop audiobook support is currently focused on Ubuntu. | Desktop application — showcase pending |
-| **SwitchMyDoc** | A document converter with 99 implemented conversion routes, PDF tools and automatic file expiration. | [Explore SwitchMyDoc](https://github.com/korakdas1/my-dream-ecosystem/tree/document-converter) |
-| **Model Lab** | Experiments with voice quality, expressiveness, inference speed and resource usage on affordable hardware. | [Explore Model Lab](https://github.com/korakdas1/my-dream-ecosystem/tree/model-lab) |
+<p>
+<img src="screenshots/reader.png" width="260" alt="Bud Reader showing The Window, the first chapter of the original synthetic book The Garden Lantern, with chapter progress and reading tools">
+<img src="screenshots/voice-installed.png" width="260" alt="Voices and downloads showing Bella English US verified and installed on the phone">
+</p>
 
-## How I imagine it working
+## Demonstration status — 27 November 2026
+
+| Journey | Evidence / acceptance |
+| --- | --- |
+| Real Bella download and verified installation | Physically verified; retained on demo phone |
+| Synthetic EPUB import and opening | Physically verified |
+| Chapter preparation | Owner confirms preparation is progressing after the start correction; completion not yet confirmed |
+| Prepared listening | Implemented; final owner listening confirmation pending |
+| Save chapter as WAV | Implemented; final owner export confirmation pending |
+| Stop / Continue and broader lifecycle | Foundation checks exist; integrated UI, long background operation and process-death acceptance remain pending |
+
+For the live demonstration: open the imported book → Reading tools → More options → Audiobook → Prepare this chapter. Once ready, use Listen and Save chapter as WAV. Keep the prototype open during preparation. Do not present pending steps as completed tests.
+
+## Architecture and engineering
 
 ```mermaid
-flowchart TD
-    D["Your documents"] --> C["SwitchMyDoc<br/>Convert"]
-    D --> P["Bud Reader Desktop<br/>Read and prepare audio"]
-    D --> M["Bud Reader<br/>Read and listen"]
-    C -.-> P
-    C -.-> M
-    L["Model Lab<br/>Voice research"] -.-> P
-    L -.-> M
-    P -. "Portable audiobooks and future synchronization" .-> M
+flowchart LR
+    A[Local EPUB / PDF / text] --> B[Kotlin import and reader model]
+    B --> C[WebView reading UI: Rubric / Hearth]
+    B --> D[Frozen spoken-text snapshot]
+    V[Explicit voice download] --> I[Verified app-owned pack]
+    I --> N[Serialized native inference]
+    D --> J[Durable chapter job]
+    J --> N
+    N --> P[Validated durable passage audio]
+    P --> L[Prepared playback]
+    P --> W[Chapter WAV export]
+    C --> T[Android system TTS]
 ```
 
-The diagram shows the intended ecosystem, not a claim that all integrations are already implemented. The individual applications and research track are at different stages of development.
+Kotlin coordinates Android lifecycle, storage and a restricted UI bridge. Kokoro through Sherpa-ONNX runs on a single native owner thread. Stop prevents further work and lets an active native call drain safely. Snapshot and render identities prevent stale text or changed voice settings from silently reusing incompatible audio. Writes are validated before completion is recorded; resource gates protect memory, storage and thermal headroom.
 
-## What matters to me
+Local reading requires no mandatory account. The neural path synthesizes on the phone after an explicit voice download; book text is not uploaded for that synthesis. Optional network features are separate from this local workflow. Export uses Android’s destination picker; a selected cloud provider controls its own upload.
 
-**Local when possible. Home computing when useful. Cloud when convenient. The choice should always belong to the user.**
+## Measured, with limits
 
-I want people to be able to keep their documents and generated audio, use them offline where possible, and move them between devices without being locked into one app.
+A prior **Pixel 6, charging, Kokoro INT8 / Bella** qualification used a 20-minute generation window repeating three original short synthetic passages. It durably produced **232 passages / 622.73 seconds of audio** in **1,209.17 seconds including drain**, with pipeline real-time factor **1.94** (lower is faster; this is slower than real time). Peak sampled PSS was **656.83 MiB**, including final integrity/drain checks. Model initialization was excluded.
 
-This is a work in progress. I'm excited to keep building it, improving the narration experience and exploring ways to make capable AI tools accessible on hardware people already have.
+This is a bounded native foundation measurement, **not a whole-book benchmark or a measurement of the final integrated UI**. [Evidence scope and validation](evidence/VALIDATION.md).
 
-## Trying the projects
+## Availability and current limits
 
-Each published showcase describes its capabilities and limitations. Demonstrations, installation instructions and downloads will be linked from the corresponding project branch when available. This portfolio is not a claim that all applications are ready for public release.
+The working private neural prototype is available for a live demonstration. **No APK or GitHub Release is offered here.** The retained Sherpa-ONNX 1.13.0 runtime contains GPL-covered eSpeak components; combined distribution terms, corresponding-source delivery and complete notices remain unresolved. Removing weights alone does not resolve the embedded runtime obligations. No eligible alternative reading-demo APK was established for this submission.
+
+The current neural demonstration is one bounded chapter, one qualified English voice and app-open operation. Whole-book/background reliability, broader device coverage, complete accessibility/perceptual acceptance and final playback/export acceptance remain work in progress. This showcase contains documentation and genuine screenshots, not the proprietary application implementation, model binaries or signing material.
