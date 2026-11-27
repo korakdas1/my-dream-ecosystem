@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="title desc">
+  <title id="title">My Dream Ecosystem — intended workflow</title>
+  <desc id="desc">Documents can be used with SwitchMyDoc, Bud Reader Desktop or Bud Reader Mobile. Future integration allows compatible files to pass from conversion to the readers, voice research to inform both readers, and portable audiobooks to move from desktop to mobile.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9 Z" fill="#51675e"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="448" rx="18" fill="#f8faf8" stroke="#d7dfd8"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="265" y="25" width="230" height="58" rx="12" fill="#dce9df" stroke="#8ca798"/>
+    <text x="380" y="59" font-size="19" font-weight="600" fill="#243c31">Your documents</text>
+    <g fill="none" stroke="#51675e" stroke-width="1.8" marker-end="url(#arrow)">
+      <path d="M380 83 V103 H140 V120"/>
+      <path d="M380 83 V120"/>
+      <path d="M380 103 H620 V120"/>
+    </g>
+    <g fill="#ffffff" stroke="#b5c7ba">
+      <rect x="26" y="122" width="228" height="88" rx="12"/>
+      <rect x="266" y="122" width="228" height="88" rx="12"/>
+      <rect x="506" y="122" width="228" height="88" rx="12"/>
+    </g>
+    <g font-size="17" font-weight="600" fill="#243c31">
+      <text x="140" y="156">SwitchMyDoc</text>
+      <text x="380" y="156">Bud Reader Desktop</text>
+      <text x="620" y="156">Bud Reader Mobile</text>
+    </g>
+    <g font-size="14" fill="#51675e">
+      <text x="140" y="182">Convert documents</text>
+      <text x="380" y="182">Read and create audio</text>
+      <text x="620" y="182">Read and listen</text>
+    </g>
+    <rect x="26" y="239" width="708" height="90" rx="12" fill="#edf3ee" stroke="#c3d1c6" stroke-dasharray="5 4"/>
+    <text x="380" y="264" font-size="14" font-weight="600" fill="#243c31">Future connections</text>
+    <g font-size="14" fill="#51675e">
+      <text x="380" y="285">Compatible documents from converter to readers</text>
+      <text x="380" y="306">Portable audiobooks from desktop to mobile</text>
+    </g>
+    <rect x="155" y="351" width="450" height="72" rx="12" fill="#ffffff" stroke="#b5c7ba"/>
+    <text x="380" y="379" font-size="17" font-weight="600" fill="#243c31">Model Lab</text>
+    <text x="380" y="401" font-size="14" fill="#51675e">Voice research for future reader improvements</text>
+  </g>
+</svg>

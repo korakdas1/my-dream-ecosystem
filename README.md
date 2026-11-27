@@ -16,24 +16,14 @@ That idea gradually became an ecosystem.
 
 | Project | What I'm building | Showcase |
 | --- | --- | --- |
-| **Bud Reader** | A mobile reader for books and audiobooks, with offline listening and user-owned audio as priorities. | Mobile application — showcase pending |
+| **Bud Reader** | A mobile reader for books and audiobooks, with offline listening and user-owned audio as priorities. | [Explore Bud Reader](https://github.com/korakdas1/my-dream-ecosystem/tree/mobile-reader) |
 | **Bud Reader Desktop** | A desktop reading application that uses local computing for audiobook preparation. The Windows reader is still being qualified; desktop audiobook support is currently focused on Ubuntu. | Desktop application — showcase pending |
 | **SwitchMyDoc** | A document converter with 99 implemented conversion routes, PDF tools and automatic file expiration. | [Explore SwitchMyDoc](https://github.com/korakdas1/my-dream-ecosystem/tree/document-converter) |
 | **Model Lab** | Experiments with voice quality, expressiveness, inference speed and resource usage on affordable hardware. | [Explore Model Lab](https://github.com/korakdas1/my-dream-ecosystem/tree/model-lab) |
 
 ## How I imagine it working
 
-```mermaid
-flowchart TD
-    D["Your documents"] --> C["SwitchMyDoc<br/>Convert"]
-    D --> P["Bud Reader Desktop<br/>Read and prepare audio"]
-    D --> M["Bud Reader<br/>Read and listen"]
-    C -.-> P
-    C -.-> M
-    L["Model Lab<br/>Voice research"] -.-> P
-    L -.-> M
-    P -. "Portable audiobooks and future synchronization" .-> M
-```
+![Ecosystem workflow: document conversion, desktop audiobook preparation, mobile reading and listening, and future voice research](docs/ecosystem.svg)
 
 The diagram shows the intended ecosystem, not a claim that all integrations are already implemented. The individual applications and research track are at different stages of development.
 
