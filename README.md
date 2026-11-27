@@ -17,7 +17,7 @@ That idea gradually became an ecosystem.
 | Project | What I'm building | Showcase |
 | --- | --- | --- |
 | **Bud Reader** | A mobile reader for books and audiobooks, with offline listening and user-owned audio as priorities. | [Explore Bud Reader](https://github.com/korakdas1/my-dream-ecosystem/tree/mobile-reader) |
-| **Bud Reader Desktop** | A desktop reading application that uses local computing for audiobook preparation. The Windows reader is still being qualified; desktop audiobook support is currently focused on Ubuntu. | Desktop application — showcase pending |
+| **Bud Reader Desktop** | A desktop reader for Ubuntu and Windows, with local audiobook preparation demonstrated in a private Linux development build. Public installers and Windows narration remain pending. | [Explore Bud Reader Desktop](https://github.com/korakdas1/my-dream-ecosystem/tree/desktop-reader) |
 | **SwitchMyDoc** | A document converter with 99 implemented conversion routes, PDF tools and automatic file expiration. | [Explore SwitchMyDoc](https://github.com/korakdas1/my-dream-ecosystem/tree/document-converter) |
 | **Model Lab** | Experiments with voice quality, expressiveness, inference speed and resource usage on affordable hardware. | [Explore Model Lab](https://github.com/korakdas1/my-dream-ecosystem/tree/model-lab) |
 
